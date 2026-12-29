@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Experiment 9 - CSS</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        /* common style for all the demo boxes */
+        .box {
+            display: inline-block;
+            width: 300px;
+            height: 150px;
+            border: 2px solid black;
+            margin: 10px;
+            padding: 5px;
+            background-image: url("images/box-bg.jpg");
+            background-size: 40px 40px;      /* makes any picture small enough to tile */
+        }
+
+        /* ---- 1) background-repeat property ---- */
+        .repeat    { background-repeat: repeat; }      /* default: repeats both ways */
+        .repeat-x  { background-repeat: repeat-x; }    /* repeats horizontally only */
+        .repeat-y  { background-repeat: repeat-y; }    /* repeats vertically only */
+        .no-repeat { background-repeat: no-repeat; }   /* shown only once */
+
+        /* ---- 2) styles for links (keep this order) ---- */
+        a:link {                        /* link not visited yet */
+            color: blue;
+            text-decoration: none;
+        }
+
+        a:visited {                     /* link already visited */
+            color: purple;
+        }
+
+        a:hover {                       /* mouse is over the link */
+            color: red;
+            text-decoration: underline;
+            background-color: yellow;
+        }
+
+        a:active {                      /* link is being clicked */
+            color: orange;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>1> background-repeat</h2>
+
+    <div class="box repeat">background-repeat: repeat</div>
+    <div class="box repeat-x">background-repeat: repeat-x</div>
+    <div class="box repeat-y">background-repeat: repeat-y</div>
+    <div class="box no-repeat">background-repeat: no-repeat</div>
+
+    <h2>2> Styles for links</h2>
+
+    <p><a href="https://www.google.com">Google</a></p>
+    <p><a href="https://www.wikipedia.org">Wikipedia</a></p>
+    <p><a href="https://www.w3schools.com">W3Schools</a></p>
+
+</body>
+</html>

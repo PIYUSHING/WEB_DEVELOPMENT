@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo-List</title>
+    <link rel="stylesheet" href="Style/10-Todo-List-style.css">
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        .todo-grid,
+        .todo-input-grid {
+            display: grid;
+            grid-template-columns: 200px 150px 100px;
+            column-gap: 10px;
+            row-gap: 10px;
+            align-items: center;
+        }
+
+        .todo-input-grid {
+            margin-bottom: 10px;
+            align-items: stretch;
+        }
+
+        .input-todo {
+            font-size: 15px;
+            padding: 6px;
+        }
+
+        .input-date-style {
+            font-size: 15px;
+            padding: 6px;
+        }
+
+        .add-todo-button {
+            font-size: 15px;
+            padding: 6px;
+            background-color: green;
+            color: white;
+            border: none;
+        }
+
+        .todo-delete-button {
+            background-color: darkred;
+            color: white;
+            border: none;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <p>Todo List</p>
+    <div class="todo-input-grid">
+        <input class="js-todo-input input-todo" placeholder="Todo name">
+        <input type="date" class="js-dueDate input-date-style">
+        <button class="addTodo add-todo-button" onclick="addList()">Add</button>
+    </div>
+    <div class="js-Todo-div todo-grid"></div>
+    <script>
+        let todoList = [];
+        renderTodoList();
+        function renderTodoList() {
+            let listHTML = '';
+            for (let i = todoList.length - 1; i >= 0; i--) {
+                const { name, dueDate } = todoList[i];
+                const html = `
+            <div>${name}</div>
+            <div>${dueDate}</div>
+            <button onclick = "
+                todoList.splice(${i}, 1);
+                renderTodoList();
+            " class = "todo-delete-button"> Delete </button>`;
+                listHTML += html;
+            }
+            document.querySelector('.js-Todo-div').innerHTML = listHTML;
+        }
+        function addList() {
+            const name = document.querySelector('.js-todo-input');
+            const dueDate = document.querySelector('.js-dueDate');
+            const obj = {
+                name: name.value,
+                dueDate: dueDate.value
+            }
+            todoList.push(obj);
+            name.value = '';
+            dueDate.value = '';
+            renderTodoList();
+        }
+
+    </script>
+</body>
+
+</html>
